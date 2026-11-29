@@ -3,6 +3,10 @@
 
 export type Locale = 'es' | 'en';
 
+export const FOUR_ALL_URL = (
+  import.meta.env.PUBLIC_4ALL_URL || 'https://apps-4all.pages.dev'
+).replace(/\/+$/, '');
+
 export interface LocalizedText {
   es: string;
   en: string;
@@ -168,11 +172,11 @@ export const PROFILE = {
         { value: '15', label: { es: 'apps Android firmadas', en: 'signed Android apps' } },
         { value: '26', label: { es: 'idiomas', en: 'languages' } },
         { value: '495', label: { es: 'páginas estáticas', en: 'static pages' } },
-        { value: '$0/mes', label: { es: 'costo operativo', en: 'operating cost' } },
+        { value: '0', label: { es: 'permisos de red', en: 'network permissions' } },
       ],
       summary: {
-        es: 'Ecosistema de 15 aplicaciones Android de utilidad diaria construidas con arquitectura 100% Offline (Local-First) y Privacy-First: sin cuentas, sin servidores remotos, sin anuncios y sin telemetría. Vive en un monorepo con Turborepo y pnpm, soporta 26 idiomas y se distribuye con un portal de 495 páginas en Astro sobre Cloudflare Pages + GitHub Releases.',
-        en: 'An ecosystem of 15 everyday Android utility apps built with a strict 100% Offline (Local-First) and Privacy-First architecture: zero accounts, zero remote servers, zero ads, and zero telemetry. Engineered as a Turborepo + pnpm monorepo localized across 26 languages, paired with a 495-page Astro portal on Cloudflare Pages and signed ARM APK releases via GitHub Releases at $0/month operating cost.',
+        es: 'Ecosistema de 15 aplicaciones Android de utilidad diaria diseñadas con arquitectura Local-First y Privacy-by-Design: sin cuentas, sin anuncios, sin telemetría y con el permiso de internet bloqueado a nivel de manifiesto. Construido en un monorepo con Turborepo y pnpm, localizado en 26 idiomas y distribuido mediante una arquitectura zero-backend (portal estático en Astro sobre Cloudflare Pages + APKs ARM firmados en GitHub Releases), eliminando servidores remotos, superficie de ataque y costos de infraestructura.',
+        en: 'An ecosystem of 15 everyday Android utility apps engineered with a strict Local-First and Privacy-by-Design architecture: zero accounts, zero ads, zero telemetry, and network permissions blocked at the manifest level. Built in a Turborepo + pnpm monorepo localized across 26 languages and delivered through a zero-backend setup (static Astro portal on Cloudflare Pages + signed ARM APKs on GitHub Releases), eliminating remote servers, attack surface, and infrastructure overhead.',
       },
       highlights: {
         es: [
@@ -361,7 +365,7 @@ export const PROFILE = {
       links: [
         {
           label: { es: 'Ver Portal Web', en: 'Live Web Portal' },
-          href: { es: 'https://apps-4all.pages.dev/es/', en: 'https://apps-4all.pages.dev/en/' },
+          href: { es: `${FOUR_ALL_URL}/es/`, en: `${FOUR_ALL_URL}/en/` },
         },
         {
           label: { es: 'Descargar APKs', en: 'Download APKs' },
@@ -373,7 +377,7 @@ export const PROFILE = {
         },
         {
           label: { es: 'SHA-256 Manifest', en: 'SHA-256 Manifest' },
-          href: 'https://apps-4all.pages.dev/versions.json',
+          href: `${FOUR_ALL_URL}/versions.json`,
         },
       ],
     },
@@ -548,11 +552,11 @@ export const PROFILE = {
 
   collaboration: {
     relocationTitle: {
-      es: 'Remoto y relocación global',
+      es: 'Remoto y reubicación global',
       en: 'Remote & global relocation',
     },
     relocationBody: {
-      es: 'Trabajo de forma remota y estoy dispuesto a relocarme en cualquier parte del mundo si el rol y el equipo son los adecuados.',
+      es: 'Trabajo de forma remota y estoy dispuesto a reubicarme en cualquier parte del mundo si el rol y el equipo son los adecuados.',
       en: 'Available for remote work and open to relocating anywhere in the world for the right team and engineering challenge.',
     },
     nonProfitTitle: {
@@ -619,7 +623,7 @@ export const UI_COPY = {
       empty: 'No se encontraron repositorios con el topic portfolio.',
       emptyFilter: 'No hay repositorios en esta categoría.',
       error: 'No fue posible sincronizar los repositorios en este momento.',
-      mockNotice: 'Modo desarrollo local · Datos de respaldo (configura .dev.vars para sincronizar con GitHub)',
+      mockNotice: 'Mostrando repositorios recientes en caché.',
       liveAnnouncementSingular: '1 repositorio mostrado',
       liveAnnouncement: '{n} repositorios mostrados',
       updatedPrefix: 'Actualizado',
@@ -681,7 +685,7 @@ export const UI_COPY = {
       empty: 'No repositories found with the portfolio topic.',
       emptyFilter: 'No repositories match this filter.',
       error: 'Unable to sync repositories right now.',
-      mockNotice: 'Local dev mode · Fallback data (configure .dev.vars for live GitHub sync)',
+      mockNotice: 'Showing cached recent repositories.',
       liveAnnouncementSingular: 'Showing 1 repository',
       liveAnnouncement: 'Showing {n} repositories',
       updatedPrefix: 'Updated',

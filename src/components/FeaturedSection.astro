@@ -1,5 +1,5 @@
 ---
-import { PROFILE, UI_COPY } from '../data/profile';
+import { FOUR_ALL_URL, PROFILE, UI_COPY } from '../data/profile';
 
 // Highlighted production projects fed from src/data/profile.ts.
 // The first project uses the elevated surface token to anchor the top of the feed.
@@ -148,7 +148,7 @@ import { PROFILE, UI_COPY } from '../data/profile';
                         <li>
                           <a
                             data-lang="es"
-                            href={`https://apps-4all.pages.dev/es/apps/${app.slug}`}
+                            href={`${FOUR_ALL_URL}/es/apps/${app.slug}/`}
                             target="_blank"
                             rel="noopener noreferrer"
                             class="group/app flex h-full items-start gap-3 rounded border border-border/70 bg-surface p-3 transition-colors duration-150 hover:border-border-hover"
@@ -186,7 +186,7 @@ import { PROFILE, UI_COPY } from '../data/profile';
                           </a>
                           <a
                             data-lang="en"
-                            href={`https://apps-4all.pages.dev/en/apps/${app.slug}`}
+                            href={`${FOUR_ALL_URL}/en/apps/${app.slug}/`}
                             target="_blank"
                             rel="noopener noreferrer"
                             class="group/app flex h-full items-start gap-3 rounded border border-border/70 bg-surface p-3 transition-colors duration-150 hover:border-border-hover"

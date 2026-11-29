@@ -70,15 +70,16 @@ import { UI_COPY } from '../data/profile';
   <!-- Screen reader live status region -->
   <p id="repos-live-status" class="sr-only" aria-live="polite"></p>
 
-  <!-- Dev Mock Banner (hidden unless API returns source: "mock") -->
-  <div
-    id="repos-mock-banner"
-    class="hidden rounded border border-border bg-surface px-4 py-2.5 font-mono text-xs text-text-secondary"
-    role="status"
-  >
-    <span data-lang="es">{UI_COPY.es.reposState.mockNotice}</span>
-    <span data-lang="en">{UI_COPY.en.reposState.mockNotice}</span>
-  </div>
+  {import.meta.env.DEV && (
+    <div
+      id="repos-mock-banner"
+      class="hidden rounded border border-border bg-surface px-4 py-2.5 font-mono text-xs text-text-secondary"
+      role="status"
+    >
+      <span data-lang="es">{UI_COPY.es.reposState.mockNotice}</span>
+      <span data-lang="en">{UI_COPY.en.reposState.mockNotice}</span>
+    </div>
+  )}
 
   <!-- Skeleton Loader -->
   <div id="repos-skeleton" class="grid grid-cols-1 gap-4" aria-busy="true" aria-label="Loading repositories">
