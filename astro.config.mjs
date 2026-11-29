@@ -8,5 +8,9 @@ export default defineConfig({
   output: 'static',
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      // Prevent Vite from inlining small font subsets as data: URIs so strict font-src 'self' CSP stays clean.
+      assetsInlineLimit: 0,
+    },
   },
 });

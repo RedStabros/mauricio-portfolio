@@ -1,22 +1,32 @@
 ---
+import '@fontsource/geist/400.css';
+import '@fontsource/geist/500.css';
+import '@fontsource/geist/600.css';
+import '@fontsource/geist/700.css';
+import '@fontsource/geist-mono/400.css';
+import '@fontsource/geist-mono/500.css';
 import '../styles/global.css';
-import { PROFILE, UI_COPY } from '../data/profile';
+import { PROFILE, UI_COPY, type Locale } from '../data/profile';
 
-// Shared page shell: loads Geist fonts, sets technical SEO metadata and JSON-LD,
-// and initializes saved locale and theme before first paint via an external script.
+// Shared page shell: bundles self-hosted Geist fonts, sets bilingual SEO metadata and JSON-LD,
+// and initializes saved locale, color-scheme, and theme before first paint.
 interface Props {
+  locale?: Locale;
   title?: string;
   description?: string;
 }
 
-const {
-  title = UI_COPY.es.metaTitle,
-  description = UI_COPY.es.metaDescription,
-} = Astro.props;
+const { locale = 'es' } = Astro.props;
+const title = Astro.props.title ?? UI_COPY[locale].metaTitle;
+const description = Astro.props.description ?? UI_COPY[locale].metaDescription;
 
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://mauricio-portfolio-z11.pages.dev';
-const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+const esUrl = `${siteOrigin}/`;
+const enUrl = `${siteOrigin}/en/`;
+const canonicalUrl = locale === 'en' ? enUrl : esUrl;
 const ogImageUrl = `${siteOrigin}/og-image.png`;
+const ogLocale = locale === 'en' ? 'en_US' : 'es_CO';
+const ogAlternateLocale = locale === 'en' ? 'es_CO' : 'en_US';
 
 // Structured data for Google Knowledge Graph and rich search indexing.
 // JSON-LD is non-executable data, so it works cleanly under strict script-src 'self' CSP.
@@ -26,20 +36,35 @@ const structuredData = {
     {
       '@type': 'WebSite',
       '@id': `${siteOrigin}/#website`,
-      url: `${siteOrigin}/`,
+      url: esUrl,
       name: `${PROFILE.shortName} - Portfolio`,
       description,
       inLanguage: ['es', 'en'],
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${canonicalUrl}#profilepage`,
+      url: canonicalUrl,
+      name: title,
+      description,
+      inLanguage: locale,
+      isPartOf: { '@id': `${siteOrigin}/#website` },
+      mainEntity: { '@id': `${siteOrigin}/#person` },
     },
     {
       '@type': 'Person',
       '@id': `${siteOrigin}/#person`,
       name: PROFILE.name,
       alternateName: PROFILE.shortName,
-      url: `${siteOrigin}/`,
+      url: esUrl,
       image: `${siteOrigin}/avatar-photo.jpg`,
       jobTitle: 'Full-Stack & Mobile Engineer',
-      description: PROFILE.bio.en,
+      description: PROFILE.bio[locale],
+      worksFor: {
+        '@type': 'Organization',
+        name: 'GSS Group',
+      },
+      knowsLanguage: ['Spanish', 'English', 'Italian'],
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Bogotá',
@@ -77,12 +102,41 @@ const structuredData = {
         { '@type': 'EducationalOrganization', name: 'Servicio Nacional de Aprendizaje (SENA)' },
       ],
     },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${siteOrigin}/#para-todos-4all`,
+      name: 'Para Todos (4All)',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Android',
+      url: locale === 'en' ? 'https://apps-4all.pages.dev/en/' : 'https://apps-4all.pages.dev/es/',
+      softwareVersion: '1.0.1',
+      creator: { '@id': `${siteOrigin}/#person` },
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${siteOrigin}/#ciudad-friki`,
+      name: 'Ciudad Friki',
+      applicationCategory: 'SocialNetworkingApplication',
+      operatingSystem: 'Android, Web',
+      url: 'https://ciudadfriki.app/',
+      creator: { '@id': `${siteOrigin}/#person` },
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+    },
   ],
 };
 ---
 
 <!doctype html>
-<html lang="es" data-locale="es" data-theme="precision">
+<html lang={locale} data-locale={locale} data-theme="precision">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -90,10 +144,17 @@ const structuredData = {
     <meta name="description" content={description} />
     <meta name="author" content={PROFILE.name} />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#09090B" />
+    <script is:inline src="/locale-init.js"></script>
+
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="es" href={esUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={esUrl} />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -101,8 +162,8 @@ const structuredData = {
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:locale" content="es_CO" />
-    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={ogAlternateLocale} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -116,14 +177,6 @@ const structuredData = {
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script is:inline src="/locale-init.js"></script>
   </head>
   <body class="bg-bg-base text-text-primary antialiased">
     <a

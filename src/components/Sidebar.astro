@@ -112,6 +112,7 @@ const themes = [
                   alt={PROFILE.shortName}
                   width="80"
                   height="80"
+                  fetchpriority="high"
                   decoding="async"
                   class="avatar-photo h-full w-full scale-125 object-cover object-[28%_52%] transition-opacity duration-150 group-hover/avatar:opacity-0"
                 />
@@ -120,6 +121,7 @@ const themes = [
                   alt=""
                   width="80"
                   height="80"
+                  loading="lazy"
                   decoding="async"
                   aria-hidden="true"
                   class="avatar-game absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-150 [image-rendering:pixelated] group-hover/avatar:opacity-100"
@@ -131,6 +133,7 @@ const themes = [
                 alt={PROFILE.shortName}
                 width="80"
                 height="80"
+                fetchpriority="high"
                 decoding="async"
                 class="h-full w-full object-cover [image-rendering:pixelated]"
               />
@@ -143,7 +146,8 @@ const themes = [
             {PROFILE.shortName}
           </h1>
           <p class="font-mono text-[11px] tracking-wide text-accent uppercase">
-            {PROFILE.role.es}
+            <span data-lang="es">{PROFILE.role.es}</span>
+            <span data-lang="en">{PROFILE.role.en}</span>
           </p>
         </div>
       </div>
@@ -291,10 +295,22 @@ const themes = [
 <script>
   import { UI_COPY } from '../data/profile';
 
-  // Update aria-pressed and active styles on the ES/EN buttons, and point CV download to the matching PDF.
+  // Update aria-pressed, avatar tooltips, document metadata, and CV download for the active locale.
   const cvDownloadLink = document.getElementById('download-cv-link') as HTMLAnchorElement | null;
+  const avatarBtn = document.getElementById('avatar-toggle-btn') as HTMLButtonElement | null;
 
-  function syncLocaleButtons(locale: string) {
+  function syncLocaleButtons(locale: 'es' | 'en') {
+    document.title = UI_COPY[locale].metaTitle;
+    const metaDesc = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (metaDesc) metaDesc.content = UI_COPY[locale].metaDescription;
+
+    if (avatarBtn?.dataset.hasPhoto === 'true') {
+      const avatarLabel =
+        locale === 'en' ? 'Toggle photo / pixel-art avatar' : 'Alternar foto / avatar pixel-art';
+      avatarBtn.title = avatarLabel;
+      avatarBtn.setAttribute('aria-label', avatarLabel);
+    }
+
     if (cvDownloadLink) {
       if (locale === 'en') {
         cvDownloadLink.href = '/cv-en.pdf';
@@ -317,14 +333,20 @@ const themes = [
     });
   }
 
-  // Persist the selected language and notify dynamic sections like GitHub Sync.
-  function setLocale(next: 'es' | 'en') {
+  // Persist the selected language, keep the route path in sync, and notify dynamic sections.
+  function setLocale(next: 'es' | 'en', syncUrl = true) {
     document.documentElement.dataset.locale = next;
     document.documentElement.lang = next;
     try {
       localStorage.setItem('portfolio-locale', next);
     } catch {
       // Ignore storage errors in private browsing
+    }
+    if (syncUrl) {
+      const targetPath = next === 'en' ? '/en/' : '/';
+      if (window.location.pathname !== targetPath) {
+        window.history.replaceState(null, '', `${targetPath}${window.location.search}${window.location.hash}`);
+      }
     }
     syncLocaleButtons(next);
     window.dispatchEvent(new CustomEvent('portfolio:localechange', { detail: { locale: next } }));
@@ -410,6 +432,8 @@ const themes = [
 
   function applyTheme(next: ThemeId) {
     document.documentElement.dataset.theme = next;
+    const metaScheme = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+    if (metaScheme) metaScheme.content = next === 'daylight' ? 'light' : 'dark';
     const metaTheme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     if (metaTheme) metaTheme.content = THEME_BG_META[next];
     try {
@@ -554,8 +578,21 @@ const themes = [
     });
   });
 
+  // Keep theme and locale in sync if the user changes them in another browser tab.
+  window.addEventListener('storage', (event) => {
+    if (event.key === 'portfolio-theme') {
+      const next = event.newValue as ThemeId | null;
+      if (next === 'precision' || next === 'blueprint' || next === 'daylight') {
+        applyTheme(next);
+      }
+    } else if (event.key === 'portfolio-locale') {
+      const next = event.newValue === 'en' ? 'en' : 'es';
+      setLocale(next, false);
+      syncThemeButtons(document.documentElement.dataset.theme ?? 'precision', next);
+    }
+  });
+
   // Allow touch and keyboard users to toggle between the real photo and pixel-art avatar.
-  const avatarBtn = document.getElementById('avatar-toggle-btn') as HTMLButtonElement | null;
   if (avatarBtn?.dataset.hasPhoto === 'true') {
     const photoImg = avatarBtn.querySelector<HTMLImageElement>('.avatar-photo');
     const gameImg = avatarBtn.querySelector<HTMLImageElement>('.avatar-game');

@@ -7,6 +7,7 @@
   --color-surface-elevated: #18181B;
   --color-border: #27272A;
   --color-border-hover: #3F3F46;
+  --scrollbar-thumb: #5A5A64;
   --color-text-primary: #FAFAFA;
   --color-text-secondary: #A1A1AA;
   /* Keeps small metadata readable above 5.7:1 contrast on #111113 */
@@ -25,12 +26,12 @@
 
 /* Theme 2: Engineering Blueprint (Deep Blueprint Navy + Amber accent, WCAG AA/AAA) */
 html[data-theme="blueprint"] {
-  color-scheme: dark;
   --color-bg-base: #0B192C;
   --color-surface: #112540;
   --color-surface-elevated: #183254;
   --color-border: #223F66;
   --color-border-hover: #3B659C;
+  --scrollbar-thumb: #4D79B3;
   --color-text-primary: #F0F6FC;
   --color-text-secondary: #A8C0DC;
   --color-text-muted: #8FAAC9;
@@ -44,12 +45,12 @@ html[data-theme="blueprint"] {
 
 /* Theme 3: Daylight Paper (High-contrast cool paper canvas with crisp white surfaces) */
 html[data-theme="daylight"] {
-  color-scheme: light;
   --color-bg-base: #F1F2F4;
   --color-surface: #FFFFFF;
   --color-surface-elevated: #E6E8EC;
   --color-border: #C9CDD5;
   --color-border-hover: #71717A;
+  --scrollbar-thumb: #71717A;
   --color-text-primary: #09090B;
   --color-text-secondary: #3F3F46;
   --color-text-muted: #52525B;
@@ -61,6 +62,19 @@ html[data-theme="daylight"] {
   --color-accent-border: rgba(4, 120, 87, 0.45);
 }
 
+/* Map the <meta name="color-scheme"> override back to CSS color-scheme */
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+}
+
 @layer base {
   html {
     background-color: var(--color-bg-base);
@@ -69,7 +83,8 @@ html[data-theme="daylight"] {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    color-scheme: dark;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--color-bg-base);
   }
 
   body {
@@ -104,23 +119,29 @@ html[data-theme="daylight"] {
     color: var(--color-text-primary);
   }
 
-  /* Slim scrollbar matching the active theme border */
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
+  /* Legacy WebKit fallback scoped to browsers without standard scrollbar-color */
+  @supports not (scrollbar-color: auto) {
+    html {
+      scrollbar-width: auto;
+    }
 
-  ::-webkit-scrollbar-track {
-    background: var(--color-bg-base);
-  }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
 
-  ::-webkit-scrollbar-thumb {
-    background: var(--color-border);
-    border-radius: 2px;
-  }
+    ::-webkit-scrollbar-track {
+      background: var(--color-bg-base);
+    }
 
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-border-hover);
+    ::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: 2px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--color-border-hover);
+    }
   }
 }
 
