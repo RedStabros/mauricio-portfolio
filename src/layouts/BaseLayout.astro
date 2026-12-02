@@ -20,7 +20,7 @@ const { locale = 'es' } = Astro.props;
 const title = Astro.props.title ?? UI_COPY[locale].metaTitle;
 const description = Astro.props.description ?? UI_COPY[locale].metaDescription;
 
-const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://mauricio-portfolio-z11.pages.dev';
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://mauriciosg.com';
 const esUrl = `${siteOrigin}/`;
 const enUrl = `${siteOrigin}/en/`;
 const canonicalUrl = locale === 'en' ? enUrl : esUrl;
@@ -109,7 +109,7 @@ const structuredData = {
       applicationCategory: 'UtilitiesApplication',
       operatingSystem: 'Android',
       url: locale === 'en' ? `${FOUR_ALL_URL}/en/` : `${FOUR_ALL_URL}/es/`,
-      softwareVersion: '1.0.1',
+      softwareVersion: '1.0.3',
       creator: { '@id': `${siteOrigin}/#person` },
       offers: {
         '@type': 'Offer',

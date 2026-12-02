@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 // Build static HTML into dist/ so Cloudflare Pages can serve assets directly
 // while routing /api/* requests to the Functions folder.
 export default defineConfig({
-  site: 'https://mauricio-portfolio-z11.pages.dev',
+  site: 'https://mauriciosg.com',
   output: 'static',
   vite: {
     plugins: [tailwindcss()],

@@ -7,9 +7,9 @@ import { PROFILE, UI_COPY } from '../data/profile';
 const hasRealPhoto = fs.existsSync(new URL('../../public/avatar-photo.jpg', import.meta.url));
 const navItems = [
   { href: '#featured', es: UI_COPY.es.nav.featured, en: UI_COPY.en.nav.featured },
-  { href: '#repos', es: UI_COPY.es.nav.repos, en: UI_COPY.en.nav.repos },
-  { href: '#stack', es: UI_COPY.es.nav.stack, en: UI_COPY.en.nav.stack },
   { href: '#experience', es: UI_COPY.es.nav.experience, en: UI_COPY.en.nav.experience },
+  { href: '#stack', es: UI_COPY.es.nav.stack, en: UI_COPY.en.nav.stack },
+  { href: '#repos', es: UI_COPY.es.nav.repos, en: UI_COPY.en.nav.repos },
 ];
 
 const themes = [
@@ -28,8 +28,8 @@ const themes = [
       <div class="inline-flex min-w-0 items-center gap-1.5 font-mono text-xs text-text-muted">
         <span class="h-2 w-2 shrink-0 rounded-full bg-accent-secondary" aria-hidden="true"></span>
         <span class="truncate">
-          <span data-lang="es">Bogotá · Remoto</span>
-          <span data-lang="en">Bogotá · Remote</span>
+          <span data-lang="es">Bogotá · Remoto y Relocación</span>
+          <span data-lang="en">Bogotá · Remote &amp; Relocation</span>
         </span>
       </div>
 
@@ -187,7 +187,7 @@ const themes = [
       <button
         id="copy-email-btn"
         type="button"
-        data-email="udcarkangel@gmail.com"
+        data-email="contact@mauriciosg.com"
         class="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded border border-border bg-surface px-3.5 py-2 font-mono text-xs text-text-secondary transition-colors duration-150 hover:border-border-hover hover:text-text-primary"
       >
         <svg

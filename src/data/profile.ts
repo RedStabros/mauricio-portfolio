@@ -4,7 +4,7 @@
 export type Locale = 'es' | 'en';
 
 export const FOUR_ALL_URL = (
-  import.meta.env.PUBLIC_4ALL_URL || 'https://apps-4all.pages.dev'
+  import.meta.env.PUBLIC_4ALL_URL || 'https://apps4all.mauriciosg.com'
 ).replace(/\/+$/, '');
 
 export interface LocalizedText {
@@ -119,8 +119,8 @@ export const PROFILE = {
     },
     {
       label: 'Email',
-      href: 'mailto:udcarkangel@gmail.com',
-      handle: 'udcarkangel@gmail.com',
+      href: 'mailto:contact@mauriciosg.com',
+      handle: 'contact@mauriciosg.com',
       icon: 'mail',
     },
   ] satisfies SocialLink[],
@@ -576,9 +576,9 @@ export const PROFILE = {
 
 export const UI_COPY = {
   es: {
-    metaTitle: 'Mauricio Saldarriaga — Full-Stack & Mobile Engineer',
+    metaTitle: 'Mauricio Saldarriaga — Ingeniero Full-Stack & Mobile (React Native · Vue · C++)',
     metaDescription:
-      'Portafolio de Mauricio Saldarriaga Garcia. Ingeniero Full-Stack y Mobile especializado en React Native, Vue.js, TypeScript, Node.js y Supabase.',
+      'Portafolio de Mauricio Saldarriaga Garcia. Ingeniero Full-Stack y Mobile especializado en React Native, Vue.js, TypeScript, C++ (Oboe), Node.js y Supabase.',
     skipToContent: 'Ir al contenido principal',
     nav: {
       featured: 'Destacados',
@@ -638,9 +638,9 @@ export const UI_COPY = {
     },
   },
   en: {
-    metaTitle: 'Mauricio Saldarriaga — Full-Stack & Mobile Engineer',
+    metaTitle: 'Mauricio Saldarriaga — Full-Stack & Mobile Engineer (React Native · Vue · C++)',
     metaDescription:
-      'Portfolio of Mauricio Saldarriaga Garcia. Full-Stack & Mobile Engineer specialized in React Native, Vue.js, TypeScript, Node.js, and Supabase.',
+      'Portfolio of Mauricio Saldarriaga Garcia. Full-Stack & Mobile Engineer specialized in React Native, Vue.js, TypeScript, C++ (Oboe), Node.js, and Supabase.',
     skipToContent: 'Skip to main content',
     nav: {
       featured: 'Featured',

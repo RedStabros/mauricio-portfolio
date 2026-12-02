@@ -106,7 +106,7 @@ import { FOUR_ALL_URL, PROFILE, UI_COPY } from '../data/profile';
                     {project.appCatalog.groups.slice(0, 3).flatMap((g) => g.apps.slice(0, 2)).map((previewApp) => (
                       <img
                         src={previewApp.icon}
-                        alt=""
+                        alt={previewApp.name}
                         width="22"
                         height="22"
                         loading="lazy"

@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 
 // Build-time XML sitemap with bilingual hreflang alternates and current build date.
 export const GET: APIRoute = ({ site }) => {
-  const origin = site?.toString().replace(/\/$/, '') ?? 'https://mauricio-portfolio-z11.pages.dev';
+  const origin = site?.toString().replace(/\/$/, '') ?? 'https://mauriciosg.com';
   const lastmod = new Date().toISOString().slice(0, 10);
   const esUrl = `${origin}/`;
   const enUrl = `${origin}/en/`;

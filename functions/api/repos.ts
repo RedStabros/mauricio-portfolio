@@ -176,7 +176,7 @@ function getLocalDevMockRepos(): SanitizedRepo[] {
       name: 'mauricio-portfolio',
       description:
         'Precision-engineered developer portfolio built with Astro, Tailwind CSS v4, and Cloudflare Pages Functions with edge-cached GitHub GraphQL sync.',
-      homepageUrl: 'https://mauricio-portfolio-z11.pages.dev',
+      homepageUrl: 'https://mauriciosg.com',
       repoUrl: 'https://github.com/RedStabros/mauricio-portfolio',
       isPrivate: false,
       license: { spdxId: 'MIT', name: 'MIT License', isOpenSource: true },
@@ -192,7 +192,7 @@ function getLocalDevMockRepos(): SanitizedRepo[] {
       name: 'apps-4all',
       description:
         'A project for free apps — no ads, no telemetry, completely offline, 100% privacy.',
-      homepageUrl: 'https://apps-4all.pages.dev/es/',
+      homepageUrl: 'https://apps4all.mauriciosg.com/es/',
       repoUrl: 'https://github.com/RedStabros/apps-4all',
       isPrivate: false,
       license: { spdxId: 'NOASSERTION', name: 'PolyForm Noncommercial 1.0.0', isOpenSource: false },
