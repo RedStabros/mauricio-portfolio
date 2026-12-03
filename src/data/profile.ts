@@ -165,27 +165,27 @@ export const PROFILE = {
       badges: [
         { es: '100% Offline', en: '100% Offline' },
         { es: '0 Trackers / 0 Ads', en: '0 Trackers / 0 Ads' },
-        { es: 'C++ Oboe, OpenGL ES 2.0 & 14 Widgets', en: 'C++ Oboe, OpenGL ES 2.0 & 14 Widgets' },
+        { es: 'C++ Oboe, OpenGL ES 2.0 & 15 Widgets', en: 'C++ Oboe, OpenGL ES 2.0 & 15 Widgets' },
         { es: 'Gratis · PolyForm No Comercial', en: 'Free · PolyForm Noncommercial' },
       ],
       metrics: [
         { value: '20', label: { es: 'apps Android firmadas', en: 'signed Android apps' } },
-        { value: '14', label: { es: 'widgets nativos Kotlin', en: 'native Kotlin widgets' } },
+        { value: '15', label: { es: 'widgets nativos Kotlin', en: 'native Kotlin widgets' } },
         { value: '26', label: { es: 'idiomas', en: 'languages' } },
         { value: '0', label: { es: 'permisos de red', en: 'network permissions' } },
       ],
       summary: {
-        es: 'Ecosistema de 20 aplicaciones Android de utilidad diaria diseñadas con arquitectura Local-First y Privacy-by-Design: sin cuentas, sin anuncios, sin telemetría y con el permiso de internet bloqueado a nivel de manifiesto. Incluye motor audiófilo C++ Oboe, editor fotográfico GPU OpenGL ES 2.0, 14 widgets nativos en Kotlin en 10 apps, cifrado local AES-256-GCM + PBKDF2, localización en 26 idiomas y distribución zero-backend (portal estático en Astro sobre Cloudflare Pages + APKs ARM firmados en GitHub Releases y Obtainium).',
-        en: 'An ecosystem of 20 everyday Android utility apps engineered with a strict Local-First and Privacy-by-Design architecture: zero accounts, zero ads, zero telemetry, and network permissions blocked at the manifest level. Includes a C++ Oboe audio engine, an OpenGL ES 2.0 GPU photo editor, 14 native Kotlin widgets across 10 apps, local AES-256-GCM + PBKDF2 encryption, 26-language localization, and zero-backend delivery (static Astro portal on Cloudflare Pages + signed ARM APKs on GitHub Releases and Obtainium).',
+        es: 'Ecosistema de 20 aplicaciones Android de utilidad diaria diseñadas con arquitectura Local-First y Privacy-by-Design: sin cuentas, sin anuncios, sin telemetría y con el permiso de internet bloqueado a nivel de manifiesto. Incluye motor audiófilo C++ Oboe, editor fotográfico GPU OpenGL ES 2.0, 15 widgets nativos en Kotlin en 10 apps, cifrado local AES-256-GCM + PBKDF2, localización en 26 idiomas y distribución zero-backend (portal estático en Astro sobre Cloudflare Pages + APKs ARM firmados en GitHub Releases y Obtainium).',
+        en: 'An ecosystem of 20 everyday Android utility apps engineered with a strict Local-First and Privacy-by-Design architecture: zero accounts, zero ads, zero telemetry, and network permissions blocked at the manifest level. Includes a C++ Oboe audio engine, an OpenGL ES 2.0 GPU photo editor, 15 native Kotlin widgets across 10 apps, local AES-256-GCM + PBKDF2 encryption, 26-language localization, and zero-backend delivery (static Astro portal on Cloudflare Pages + signed ARM APKs on GitHub Releases and Obtainium).',
       },
       highlights: {
         es: [
-          'Ingeniería nativa en C++, Kotlin y OpenGL ES 2.0: motor audiófilo en C++ (Google Oboe) con visualizador 60–120 FPS, EQ paramétrico de 5 bandas y Android Auto; motor gráfico GPU GLSL single-pass (Estudio 4All) con 80 filtros originales y separación de frecuencias en 9 taps; y 14 widgets nativos Android en Kotlin en 10 apps (0 KB de dependencias externas).',
+          'Ingeniería nativa en C++, Kotlin y OpenGL ES 2.0: motor audiófilo en C++ (Google Oboe) con visualizador 60–120 FPS, EQ paramétrico de 5 bandas y Android Auto; motor gráfico GPU GLSL single-pass (Estudio 4All) con 92 filtros Split-Tone y Modo Belleza bilateral YCbCr en 13 taps; y 15 widgets nativos Android en Kotlin en 10 apps (0 KB de dependencias externas).',
           'Privacidad y criptografía local auditada: cifrado AES-256-GCM + PBKDF2-HMAC-SHA256 (120.000 iteraciones) respaldado por Android KeyStore, biometría y FLAG_SECURE en apps de salud/bóveda, escáner QR offline ZXing, compresión ZIP AES-256, edición y unión vectorial de PDFs (pdf-lib + PdfRenderer) y limpieza EXIF/GPS.',
           'Monorepo Turborepo + pnpm (@apps4all/ui-components, @apps4all/i18n) y pipeline automatizado en PowerShell + Gradle para compilar los 20 APKs ARM ligeros con keystores RSA-4096 independientes, verificación aapt2/apksigner, Obtainium y hashes SHA-256 en versions.json (licencia PolyForm Noncommercial 1.0.0).',
         ],
         en: [
-          'Native C++, Kotlin & OpenGL ES 2.0 engineering: audiophile C++ engine (Google Oboe) with 60–120 FPS visualizer, 5-band parametric EQ, and Android Auto; single-pass GLSL GPU photo engine (Photo Studio 4All) with 80 original filters and 9-tap frequency separation; plus 14 native Kotlin Android widgets across 10 apps (0 KB extra dependencies).',
+          'Native C++, Kotlin & OpenGL ES 2.0 engineering: audiophile C++ engine (Google Oboe) with 60–120 FPS visualizer, 5-band parametric EQ, and Android Auto; single-pass GLSL GPU photo engine (Photo Studio 4All) with 92 split-tone filters and 13-tap YCbCr bilateral beauty mode; plus 15 native Kotlin Android widgets across 10 apps (0 KB extra dependencies).',
           'Audited local-first cryptography & privacy: AES-256-GCM + PBKDF2-HMAC-SHA256 (120,000 iterations) backed by Android KeyStore, biometrics, and FLAG_SECURE on health/vault apps, offline ZXing QR decoding, native AES-256 ZIP archiving, vector PDF tooling & merging (pdf-lib + PdfRenderer), and EXIF/GPS scrubbing.',
           'Turborepo + pnpm monorepo (@apps4all/ui-components, @apps4all/i18n) with an automated PowerShell + Gradle release pipeline building 20 ARM-only signed APKs using isolated RSA-4096 keystores, aapt2/apksigner verification, Obtainium support, and SHA-256 manifests in versions.json (PolyForm Noncommercial 1.0.0).',
         ],
@@ -328,8 +328,8 @@ export const PROFILE = {
                 slug: 'medicinas-4all',
                 icon: '/icons/4all/medicinas-4all.webp',
                 description: {
-                  es: 'Control familiar de medicamentos, programador "Comienza ya", Modo Mayor (A+), citas médicas, archivo de recetas PDF y widget 4×2.',
-                  en: 'Family medication tracker with "Start Now" auto-scheduler, Senior Mode (A+), appointments, medical PDF vault, and interactive 4×2 widget.',
+                  es: 'Control familiar de medicamentos, programador "Comienza ya", Modo Mayor (A+), horario 12h/24h, citas médicas, bóveda PDF y 2 widgets scrolleables (4×2 y 5×3).',
+                  en: 'Family medication tracker with "Start Now" auto-scheduler, Senior Mode (A+), 12h/24h clock, appointments, medical PDF vault, and 2 scrollable widgets (4×2 & 5×3).',
                 },
               },
               {
@@ -337,8 +337,8 @@ export const PROFILE = {
                 slug: 'estudio-4all',
                 icon: '/icons/4all/estudio-4all.webp',
                 description: {
-                  es: 'Editor de fotos por GPU OpenGL ES 2.0 con 80 filtros originales, retoque natural en 9 taps, 8 packs SVG y exportación limpia.',
-                  en: 'OpenGL ES 2.0 GPU photo editor with 80 original filters, 9-tap natural beauty retouch, 8 SVG sticker packs, and watermark-free export.',
+                  es: 'Editor de fotos por GPU OpenGL ES 2.0 con 92 filtros Split-Tone, Modo Belleza bilateral (13 taps), stickers/textos girables y exportación 1:1 limpia.',
+                  en: 'OpenGL ES 2.0 GPU photo editor with 92 split-tone filters, 13-tap bilateral beauty mode, rotatable SVG stickers/text, and 1:1 watermark-free export.',
                 },
               },
             ],
