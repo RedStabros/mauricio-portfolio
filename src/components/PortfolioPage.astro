@@ -13,18 +13,19 @@ interface Props {
 }
 
 const { locale = 'es' } = Astro.props;
+const copy = UI_COPY[locale];
 ---
 
 <BaseLayout locale={locale}>
   <div class="mx-auto min-h-dvh max-w-[1280px] lg:flex">
-    <Sidebar />
+    <Sidebar locale={locale} />
 
     <main id="main-content" class="flex-1 px-6 py-10 sm:px-10 lg:px-14 lg:py-14">
       <div class="mx-auto max-w-3xl space-y-20">
-        <FeaturedSection />
-        <ExperienceSection />
-        <StackSection />
-        <GitHubProjectsSection />
+        <FeaturedSection locale={locale} />
+        <ExperienceSection locale={locale} />
+        <StackSection locale={locale} />
+        <GitHubProjectsSection locale={locale} />
 
         <footer class="border-t border-border pt-8 pb-4 font-mono text-xs text-text-muted">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -38,10 +39,7 @@ const { locale = 'es' } = Astro.props;
               >
                 <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
               </svg>
-              <span>
-                <span data-lang="es">{UI_COPY.es.footer.madeWithLovePrefix}</span>
-                <span data-lang="en">{UI_COPY.en.footer.madeWithLovePrefix}</span>
-              </span>
+              <span>{copy.footer.madeWithLovePrefix}</span>
               <a
                 href="https://github.com/RedStabros"
                 target="_blank"

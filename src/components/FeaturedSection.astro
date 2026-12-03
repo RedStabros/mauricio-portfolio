@@ -1,304 +1,353 @@
 ---
-import { FOUR_ALL_URL, PROFILE, UI_COPY } from '../data/profile';
+import { FOUR_ALL_URL, PROFILE, UI_COPY, type Locale } from '../data/profile';
 
 // Highlighted production projects fed from src/data/profile.ts.
-// The first project uses the elevated surface token to anchor the top of the feed.
+// Single-language DOM per route (/ for ES, /en/ for EN) for clean SEO & accessibility.
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'es' } = Astro.props;
+const copy = UI_COPY[locale];
+
+interface ProjectPreviewItem {
+  src: string | Record<Locale, string>;
+  alt: Record<Locale, string>;
+}
+
+interface ProjectPreviewConfig {
+  kind: 'web' | 'mobile-trio';
+  items: ProjectPreviewItem[];
+}
+
+const PROJECT_PREVIEWS: Record<string, ProjectPreviewConfig> = {
+  'apps-4all': {
+    kind: 'web',
+    items: [
+      {
+        src: {
+          es: '/projects/para-todos-4all.png',
+          en: '/projects/para-todos-4all-en.png',
+        },
+        alt: {
+          es: 'Portal web de Para Todos (4All) — ecosistema de 15 apps Android 100% offline',
+          en: 'Apps for Everyone (4All) web portal — ecosystem of 15 100% offline Android apps',
+        },
+      },
+    ],
+  },
+  'ciudad-friki-app': {
+    kind: 'mobile-trio',
+    items: [
+      {
+        src: '/projects/ciudad-friki-app-home.jpg',
+        alt: {
+          es: 'Ciudad Friki App — Inicio, próximos eventos y billetera FrikiCoins',
+          en: 'Ciudad Friki App — Home feed, upcoming events, and FrikiCoins wallet',
+        },
+      },
+      {
+        src: '/projects/ciudad-friki-app-map.jpg',
+        alt: {
+          es: 'Ciudad Friki App — Mapa interactivo geolocalizado de eventos y tiendas',
+          en: 'Ciudad Friki App — Interactive geolocated map of events and venues',
+        },
+      },
+      {
+        src: '/projects/ciudad-friki-app-vs.jpg',
+        alt: {
+          es: 'Ciudad Friki App — Duelos Friki VS y tabla de líderes en tiempo real',
+          en: 'Ciudad Friki App — Friki VS duels and real-time leaderboard',
+        },
+      },
+    ],
+  },
+  'ciudad-friki-web': {
+    kind: 'web',
+    items: [
+      {
+        src: '/projects/ciudad-friki.png',
+        alt: {
+          es: 'Portal web Ciudad Friki (ciudadfriki.app) — eventos, comunidad y rankings',
+          en: 'Ciudad Friki web platform (ciudadfriki.app) — events, community, and leaderboards',
+        },
+      },
+    ],
+  },
+};
 ---
 
 <section id="featured" data-section-id="featured" class="scroll-mt-10 space-y-6">
   <h2 class="text-xl font-semibold tracking-tight text-text-primary">
-    <span data-lang="es">{UI_COPY.es.sections.featuredTitle}</span>
-    <span data-lang="en">{UI_COPY.en.sections.featuredTitle}</span>
+    {copy.sections.featuredTitle}
   </h2>
 
   <div class="space-y-6">
     {
-      PROFILE.featuredProjects.map((project, index) => (
-        <article
-          class:list={[
-            'rounded-md border transition-colors duration-150',
-            index === 0
-              ? 'border-border bg-surface p-6 hover:border-border-hover sm:p-7'
-              : 'border-border bg-bg-base p-6 hover:border-border-hover',
-          ]}
-        >
-          <div class="flex flex-wrap items-start justify-between gap-3">
-            <div class="space-y-1">
-              <div class="flex flex-wrap items-center gap-2">
-                <h3 class:list={['font-semibold tracking-tight text-text-primary', index === 0 ? 'text-lg' : 'text-base']}>
-                  {project.name}
-                </h3>
-                {project.status === 'production' ? (
-                  <span class="inline-flex items-center gap-1.5 rounded border border-accent-border bg-accent-subtle px-2 py-0.5 font-mono text-[11px] text-accent">
-                    <span class="h-1.5 w-1.5 rounded-full bg-accent-secondary" aria-hidden="true" />
-                    <span data-lang="es">{UI_COPY.es.badges.production}</span>
-                    <span data-lang="en">{UI_COPY.en.badges.production}</span>
-                  </span>
-                ) : (
-                  <span class="inline-flex items-center rounded border border-border bg-surface px-2 py-0.5 font-mono text-[11px] text-text-secondary">
-                    <span data-lang="es">{UI_COPY.es.badges.enterprise}</span>
-                    <span data-lang="en">{UI_COPY.en.badges.enterprise}</span>
-                  </span>
-                )}
-                {'nonProfit' in project && project.nonProfit && (
-                  <span class="inline-flex items-center rounded border border-border bg-bg-base px-2 py-0.5 font-mono text-[11px] text-text-secondary">
-                    <span data-lang="es">{UI_COPY.es.badges.nonProfit}</span>
-                    <span data-lang="en">{UI_COPY.en.badges.nonProfit}</span>
-                  </span>
-                )}
+      PROFILE.featuredProjects.map((project, index) => {
+        const preview = PROJECT_PREVIEWS[project.id];
+        const isCompactable = project.id === 'apps-4all';
+        const highlights = project.highlights[locale];
+        return (
+          <article
+            class:list={[
+              'rounded-md border transition-colors duration-150',
+              index === 0
+                ? 'border-border bg-surface p-6 hover:border-border-hover sm:p-7'
+                : 'border-border bg-bg-base p-6 hover:border-border-hover',
+            ]}
+          >
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class:list={['font-semibold tracking-tight text-text-primary', index === 0 ? 'text-lg' : 'text-base']}>
+                    {project.id === 'apps-4all' && locale === 'en'
+                      ? 'Apps for Everyone (4All)'
+                      : project.name}
+                  </h3>
+                  {project.status === 'production' ? (
+                    <span class="inline-flex items-center gap-1.5 rounded border border-accent-border bg-accent-subtle px-2 py-0.5 font-mono text-[11px] text-accent">
+                      <span class="h-1.5 w-1.5 rounded-full bg-accent-secondary" aria-hidden="true" />
+                      {copy.badges.production}
+                    </span>
+                  ) : (
+                    <span class="inline-flex items-center rounded border border-border bg-surface px-2 py-0.5 font-mono text-[11px] text-text-secondary">
+                      {copy.badges.enterprise}
+                    </span>
+                  )}
+                  {'nonProfit' in project && project.nonProfit && (
+                    <span class="inline-flex items-center rounded border border-border bg-bg-base px-2 py-0.5 font-mono text-[11px] text-text-secondary">
+                      {copy.badges.nonProfit}
+                    </span>
+                  )}
+                </div>
+                <p class="text-xs text-text-secondary">{project.role[locale]}</p>
               </div>
-              <p class="text-xs text-text-secondary">
-                <span data-lang="es">{project.role.es}</span>
-                <span data-lang="en">{project.role.en}</span>
-              </p>
+
+              <span class="font-mono text-xs text-text-muted tabular-nums">
+                {project.period[locale]}
+              </span>
             </div>
 
-            <span class="font-mono text-xs text-text-muted tabular-nums">
-              <span data-lang="es">{project.period.es}</span>
-              <span data-lang="en">{project.period.en}</span>
-            </span>
-          </div>
+            {preview && preview.kind === 'web' && (
+              <div class="mt-4 overflow-hidden rounded border border-border bg-bg-base">
+                <img
+                  src={typeof preview.items[0].src === 'string' ? preview.items[0].src : preview.items[0].src[locale]}
+                  alt={preview.items[0].alt[locale]}
+                  width="1280"
+                  height="720"
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  class="aspect-video w-full object-cover object-top"
+                />
+              </div>
+            )}
 
-          {'badges' in project && project.badges && project.badges.length > 0 && (
-            <ul class="mt-3 flex flex-wrap gap-1.5">
-              {project.badges.map((badge) => (
-                <li class="rounded border border-border bg-bg-base px-2 py-0.5 font-mono text-[11px] text-text-secondary">
-                  <span data-lang="es">{badge.es}</span>
-                  <span data-lang="en">{badge.en}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-
-          <p class="mt-4 max-w-[68ch] text-sm leading-relaxed text-text-secondary">
-            <span data-lang="es">{project.summary.es}</span>
-            <span data-lang="en">{project.summary.en}</span>
-          </p>
-
-          {'metrics' in project && project.metrics && project.metrics.length > 0 && (
-            <ul class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border/60 pt-3 font-mono text-xs tabular-nums">
-              {project.metrics.map((metric) => (
-                <li class="inline-flex items-baseline gap-1.5">
-                  <span class="font-medium text-text-primary">{metric.value}</span>
-                  <span class="text-text-muted">
-                    <span data-lang="es">{metric.label.es}</span>
-                    <span data-lang="en">{metric.label.en}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-
-          <ul class="mt-4 divide-y divide-border/60 border-t border-border/60 text-xs leading-relaxed text-text-secondary">
-            {project.highlights.es.map((item, idx) => (
-              <li class="py-2.5">
-                <span data-lang="es">{item}</span>
-                <span data-lang="en">{project.highlights.en[idx]}</span>
-              </li>
-            ))}
-          </ul>
-
-          {'appCatalog' in project && project.appCatalog && (
-            <details class="group/catalog mt-3 rounded border border-border bg-bg-base">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-mono text-xs text-text-primary transition-colors duration-150 hover:text-accent [&::-webkit-details-marker]:hidden">
-                <div class="flex min-w-0 flex-wrap items-center gap-3">
-                  <div class="flex shrink-0 items-center -space-x-1.5" aria-hidden="true">
-                    {project.appCatalog.groups.slice(0, 3).flatMap((g) => g.apps.slice(0, 2)).map((previewApp) => (
-                      <img
-                        src={previewApp.icon}
-                        alt={previewApp.name}
-                        width="22"
-                        height="22"
-                        loading="lazy"
-                        decoding="async"
-                        class="h-[22px] w-[22px] rounded-sm border border-border bg-surface object-cover"
-                      />
-                    ))}
-                  </div>
-                  <span class="min-w-0">
-                    <span data-lang="es">{project.appCatalog.triggerLabel.es}</span>
-                    <span data-lang="en">{project.appCatalog.triggerLabel.en}</span>
-                  </span>
-                </div>
-                <svg
-                  class="h-4 w-4 shrink-0 text-text-muted transition-transform duration-150 group-open/catalog:rotate-180"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.75"
-                  aria-hidden="true"
-                >
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </summary>
-              <div class="divide-y divide-border border-t border-border px-4">
-                {project.appCatalog.groups.map((group) => (
-                  <div class="py-4">
-                    <h4 class="mb-2.5 flex items-center gap-2 font-mono text-[11px] font-medium tracking-wider text-text-muted uppercase">
-                      <span
-                        class="h-2 w-2 rounded-full"
-                        style={`background-color: ${group.accentDot}`}
-                        aria-hidden="true"
-                      />
-                      <span data-lang="es">{group.category.es}</span>
-                      <span data-lang="en">{group.category.en}</span>
-                    </h4>
-                    <ul class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                      {group.apps.map((app) => (
-                        <li>
-                          <a
-                            data-lang="es"
-                            href={`${FOUR_ALL_URL}/es/apps/${app.slug}/`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="group/app flex h-full items-start gap-3 rounded border border-border/70 bg-surface p-3 transition-colors duration-150 hover:border-border-hover"
-                          >
-                            <img
-                              src={app.icon}
-                              alt={app.name}
-                              width="36"
-                              height="36"
-                              loading="lazy"
-                              decoding="async"
-                              class="h-9 w-9 shrink-0 rounded border border-border bg-bg-base object-cover"
-                            />
-                            <div class="min-w-0 flex-1">
-                              <div class="flex items-center justify-between gap-2">
-                                <p class="font-mono text-xs font-medium text-text-primary transition-colors duration-150 group-hover/app:text-accent">
-                                  {app.name}
-                                </p>
-                                <svg
-                                  class="h-3.5 w-3.5 shrink-0 text-text-muted transition-colors duration-150 group-hover/app:text-accent"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  stroke-width="1.75"
-                                  aria-hidden="true"
-                                >
-                                  <path d="M7 17 17 7" />
-                                  <path d="M7 7h10v10" />
-                                </svg>
-                              </div>
-                              <p class="mt-1 text-xs leading-relaxed text-text-secondary">
-                                {app.description.es}
-                              </p>
-                            </div>
-                          </a>
-                          <a
-                            data-lang="en"
-                            href={`${FOUR_ALL_URL}/en/apps/${app.slug}/`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="group/app flex h-full items-start gap-3 rounded border border-border/70 bg-surface p-3 transition-colors duration-150 hover:border-border-hover"
-                          >
-                            <img
-                              src={app.icon}
-                              alt={app.name}
-                              width="36"
-                              height="36"
-                              loading="lazy"
-                              decoding="async"
-                              class="h-9 w-9 shrink-0 rounded border border-border bg-bg-base object-cover"
-                            />
-                            <div class="min-w-0 flex-1">
-                              <div class="flex items-center justify-between gap-2">
-                                <p class="font-mono text-xs font-medium text-text-primary transition-colors duration-150 group-hover/app:text-accent">
-                                  {app.name}
-                                </p>
-                                <svg
-                                  class="h-3.5 w-3.5 shrink-0 text-text-muted transition-colors duration-150 group-hover/app:text-accent"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  stroke-width="1.75"
-                                  aria-hidden="true"
-                                >
-                                  <path d="M7 17 17 7" />
-                                  <path d="M7 7h10v10" />
-                                </svg>
-                              </div>
-                              <p class="mt-1 text-xs leading-relaxed text-text-secondary">
-                                {app.description.en}
-                              </p>
-                            </div>
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
+            {preview && preview.kind === 'mobile-trio' && (
+              <div class="mt-4 flex gap-3 overflow-x-auto snap-x snap-mandatory rounded border border-border bg-surface p-3 sm:grid sm:grid-cols-3 sm:overflow-visible">
+                {preview.items.map((shot) => (
+                  <div class="w-[210px] shrink-0 snap-center overflow-hidden rounded-lg border border-border/80 bg-bg-base shadow-sm sm:w-auto">
+                    <img
+                      src={typeof shot.src === 'string' ? shot.src : shot.src[locale]}
+                      alt={shot.alt[locale]}
+                      width="360"
+                      height="760"
+                      loading="lazy"
+                      decoding="async"
+                      class="aspect-[9/19] w-full object-cover object-top"
+                    />
                   </div>
                 ))}
               </div>
-            </details>
-          )}
-
-          <div class="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4">
-            <ul class="flex flex-wrap gap-1.5">
-              {project.stack.map((tech) => (
-                <li class="rounded border border-border bg-bg-base px-2 py-0.5 font-mono text-[11px] text-text-secondary">
-                  {tech}
-                </li>
-              ))}
-            </ul>
-
-            {project.links.length > 0 && (
-              <div class="flex flex-wrap items-center gap-2">
-                {project.links.map((link, linkIdx) => {
-                  const isLocalizedHref = typeof link.href !== 'string';
-                  const isPrimaryLink = index === 0 && linkIdx === 0;
-                  const linkClasses = isPrimaryLink
-                    ? 'inline-flex min-h-[34px] items-center gap-1.5 rounded border border-accent-border bg-accent-subtle px-3 py-1 font-mono text-xs font-medium text-accent transition-colors duration-150 hover:border-accent hover:bg-accent hover:text-accent-fg'
-                    : 'inline-flex min-h-[34px] items-center gap-1.5 rounded border border-border bg-bg-base px-3 py-1 font-mono text-xs text-text-primary transition-colors duration-150 hover:border-border-hover hover:text-accent';
-
-                  return isLocalizedHref ? (
-                    <>
-                      <a
-                        data-lang="es"
-                        href={(link.href as { es: string; en: string }).es}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class={linkClasses}
-                      >
-                        <span>{link.label.es}</span>
-                        <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                          <path d="M7 17 17 7" />
-                          <path d="M7 7h10v10" />
-                        </svg>
-                      </a>
-                      <a
-                        data-lang="en"
-                        href={(link.href as { es: string; en: string }).en}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class={linkClasses}
-                      >
-                        <span>{link.label.en}</span>
-                        <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                          <path d="M7 17 17 7" />
-                          <path d="M7 7h10v10" />
-                        </svg>
-                      </a>
-                    </>
-                  ) : (
-                    <a
-                      href={link.href as string}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class={linkClasses}
-                    >
-                      <span data-lang="es">{link.label.es}</span>
-                      <span data-lang="en">{link.label.en}</span>
-                      <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                        <path d="M7 17 17 7" />
-                        <path d="M7 7h10v10" />
-                      </svg>
-                    </a>
-                  );
-                })}
-              </div>
             )}
-          </div>
-        </article>
-      ))
+
+            {'badges' in project && project.badges && project.badges.length > 0 && (
+              <ul class="mt-4 flex flex-wrap gap-1.5">
+                {project.badges.map((badge) => (
+                  <li class="rounded border border-border bg-bg-base px-2 py-0.5 font-mono text-[11px] text-text-secondary">
+                    {badge[locale]}
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <p class="mt-4 max-w-[68ch] text-sm leading-relaxed text-text-secondary">
+              {project.summary[locale]}
+            </p>
+
+            {'metrics' in project && project.metrics && project.metrics.length > 0 && (
+              <ul class="mt-4 grid grid-cols-2 gap-2.5 border-t border-border/60 pt-4 font-mono text-xs tabular-nums sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+                {project.metrics.map((metric) => (
+                  <li class="inline-flex items-baseline gap-1.5 rounded border border-border/80 bg-bg-base px-2.5 py-1.5">
+                    <span class="text-sm font-semibold text-accent">{metric.value}</span>
+                    <span class="text-[11px] text-text-secondary">{metric.label[locale]}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {isCompactable ? (
+              <details class="group/arch mt-4 rounded border border-border bg-bg-base">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-2.5 font-mono text-xs text-text-primary transition-colors duration-150 hover:text-accent [&::-webkit-details-marker]:hidden">
+                  <span>
+                    {locale === 'es'
+                      ? 'Ver arquitectura técnica (C++ Oboe, Android Auto, Seguridad)'
+                      : 'View technical architecture (C++ Oboe, Android Auto, Security)'}
+                  </span>
+                  <svg
+                    class="h-4 w-4 shrink-0 text-text-muted transition-transform duration-150 group-open/arch:rotate-180"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </summary>
+                <ul class="divide-y divide-border/60 border-t border-border/60 px-4 text-xs leading-relaxed text-text-secondary">
+                  {highlights.map((item) => (
+                    <li class="py-2.5">{item}</li>
+                  ))}
+                </ul>
+              </details>
+            ) : (
+              <ul class="mt-4 divide-y divide-border/60 border-t border-border/60 text-xs leading-relaxed text-text-secondary">
+                {highlights.map((item) => (
+                  <li class="py-2.5">{item}</li>
+                ))}
+              </ul>
+            )}
+
+            {'appCatalog' in project && project.appCatalog && (
+              <details class="group/catalog mt-3 rounded border border-border bg-bg-base">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-mono text-xs text-text-primary transition-colors duration-150 hover:text-accent [&::-webkit-details-marker]:hidden">
+                  <div class="flex min-w-0 flex-wrap items-center gap-3">
+                    <div class="flex shrink-0 items-center -space-x-1.5">
+                      {project.appCatalog.groups.slice(0, 3).flatMap((g) => g.apps.slice(0, 2)).map((previewApp) => (
+                        <img
+                          src={previewApp.icon}
+                          alt={previewApp.name}
+                          width="22"
+                          height="22"
+                          loading="lazy"
+                          decoding="async"
+                          class="h-[22px] w-[22px] rounded-sm border border-border bg-surface object-cover"
+                        />
+                      ))}
+                    </div>
+                    <span class="min-w-0">{project.appCatalog.triggerLabel[locale]}</span>
+                  </div>
+                  <svg
+                    class="h-4 w-4 shrink-0 text-text-muted transition-transform duration-150 group-open/catalog:rotate-180"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </summary>
+                <div class="divide-y divide-border border-t border-border px-4">
+                  {project.appCatalog.groups.map((group) => (
+                    <div class="py-4">
+                      <h4 class="mb-2.5 flex items-center gap-2 font-mono text-[11px] font-medium tracking-wider text-text-muted uppercase">
+                        <span
+                          class="h-2 w-2 rounded-full"
+                          style={`background-color: ${group.accentDot}`}
+                          aria-hidden="true"
+                        />
+                        {group.category[locale]}
+                      </h4>
+                      <ul class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                        {group.apps.map((app) => (
+                          <li>
+                            <a
+                              href={`${FOUR_ALL_URL}/${locale}/apps/${app.slug}/`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="group/app flex h-full items-start gap-3 rounded border border-border/70 bg-surface p-3 transition-colors duration-150 hover:border-border-hover"
+                            >
+                              <img
+                                src={app.icon}
+                                alt={app.name}
+                                width="36"
+                                height="36"
+                                loading="lazy"
+                                decoding="async"
+                                class="h-9 w-9 shrink-0 rounded border border-border bg-bg-base object-cover"
+                              />
+                              <div class="min-w-0 flex-1">
+                                <div class="flex items-center justify-between gap-2">
+                                  <p class="font-mono text-xs font-medium text-text-primary transition-colors duration-150 group-hover/app:text-accent">
+                                    {app.name}
+                                  </p>
+                                  <svg
+                                    class="h-3.5 w-3.5 shrink-0 text-text-muted transition-colors duration-150 group-hover/app:text-accent"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.75"
+                                    aria-hidden="true"
+                                  >
+                                    <path d="M7 17 17 7" />
+                                    <path d="M7 7h10v10" />
+                                  </svg>
+                                </div>
+                                <p class="mt-1 text-xs leading-relaxed text-text-secondary">
+                                  {app.description[locale]}
+                                </p>
+                              </div>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </details>
+            )}
+
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4">
+              <ul class="flex flex-wrap gap-1.5">
+                {project.stack.map((tech) => (
+                  <li class="rounded border border-border bg-bg-base px-2 py-0.5 font-mono text-[11px] text-text-secondary">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+
+              {project.links.length > 0 && (
+                <div class="flex flex-wrap items-center gap-2">
+                  {project.links.map((link, linkIdx) => {
+                    const href = typeof link.href === 'string' ? link.href : link.href[locale];
+                    const isPrimaryLink = index === 0 && linkIdx === 0;
+                    const linkClasses = isPrimaryLink
+                      ? 'inline-flex min-h-[34px] items-center gap-1.5 rounded border border-accent-border bg-accent-subtle px-3 py-1 font-mono text-xs font-medium text-accent transition-colors duration-150 hover:border-accent hover:bg-accent hover:text-accent-fg'
+                      : 'inline-flex min-h-[34px] items-center gap-1.5 rounded border border-border bg-bg-base px-3 py-1 font-mono text-xs text-text-primary transition-colors duration-150 hover:border-border-hover hover:text-accent';
+
+                    return (
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class={linkClasses}
+                      >
+                        <span>{link.label[locale]}</span>
+                        <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                          <path d="M7 17 17 7" />
+                          <path d="M7 7h10v10" />
+                        </svg>
+                      </a>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </article>
+        );
+      })
     }
   </div>
 </section>

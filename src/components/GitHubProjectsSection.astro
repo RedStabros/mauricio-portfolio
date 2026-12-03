@@ -1,9 +1,15 @@
 ---
-import { UI_COPY } from '../data/profile';
+import { UI_COPY, type Locale } from '../data/profile';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'es' } = Astro.props;
+const copy = UI_COPY[locale];
 
 // Live repository feed backed by /api/repos.
-// Shows skeleton placeholders while loading, supports visibility filtering,
-// and keeps source links hidden for private repositories.
+// Defaults to public repositories so visitors see verified source code first.
 ---
 
 <section id="repos" data-section-id="repos" class="scroll-mt-10 space-y-5">
@@ -11,8 +17,7 @@ import { UI_COPY } from '../data/profile';
     <div class="space-y-1">
       <div class="flex flex-wrap items-center gap-2.5">
         <h2 class="text-xl font-semibold tracking-tight text-text-primary">
-          <span data-lang="es">{UI_COPY.es.sections.reposTitle}</span>
-          <span data-lang="en">{UI_COPY.en.sections.reposTitle}</span>
+          {copy.sections.reposTitle}
         </h2>
         <span
           class="inline-flex items-center gap-1.5 rounded border border-border bg-surface px-2 py-0.5 font-mono text-[11px] text-text-muted"
@@ -21,10 +26,7 @@ import { UI_COPY } from '../data/profile';
           <span>/api/repos</span>
         </span>
       </div>
-      <p class="font-mono text-xs text-text-muted">
-        <span data-lang="es">{UI_COPY.es.sections.reposSubtitle}</span>
-        <span data-lang="en">{UI_COPY.en.sections.reposSubtitle}</span>
-      </p>
+      <p class="font-mono text-xs text-text-muted">{copy.sections.reposSubtitle}</p>
     </div>
 
     <!-- Visibility Filter Controls -->
@@ -36,23 +38,21 @@ import { UI_COPY } from '../data/profile';
     >
       <button
         type="button"
-        data-repo-filter="all"
+        data-repo-filter="public"
         aria-pressed="true"
         class="repo-filter-btn min-h-[32px] cursor-pointer rounded-sm bg-border px-2.5 py-1 text-text-primary transition-colors duration-150"
       >
-        <span data-lang="es">{UI_COPY.es.filters.all}</span>
-        <span data-lang="en">{UI_COPY.en.filters.all}</span>
-        <span data-filter-count="all" class="ml-1 text-text-muted tabular-nums"></span>
+        <span>{copy.filters.public}</span>
+        <span data-filter-count="public" class="ml-1 text-text-muted tabular-nums"></span>
       </button>
       <button
         type="button"
-        data-repo-filter="public"
+        data-repo-filter="all"
         aria-pressed="false"
         class="repo-filter-btn min-h-[32px] cursor-pointer rounded-sm px-2.5 py-1 text-text-muted transition-colors duration-150 hover:text-text-primary"
       >
-        <span data-lang="es">{UI_COPY.es.filters.public}</span>
-        <span data-lang="en">{UI_COPY.en.filters.public}</span>
-        <span data-filter-count="public" class="ml-1 text-text-muted tabular-nums"></span>
+        <span>{copy.filters.all}</span>
+        <span data-filter-count="all" class="ml-1 text-text-muted tabular-nums"></span>
       </button>
       <button
         type="button"
@@ -60,8 +60,7 @@ import { UI_COPY } from '../data/profile';
         aria-pressed="false"
         class="repo-filter-btn min-h-[32px] cursor-pointer rounded-sm px-2.5 py-1 text-text-muted transition-colors duration-150 hover:text-text-primary"
       >
-        <span data-lang="es">{UI_COPY.es.filters.private}</span>
-        <span data-lang="en">{UI_COPY.en.filters.private}</span>
+        <span>{copy.filters.private}</span>
         <span data-filter-count="private" class="ml-1 text-text-muted tabular-nums"></span>
       </button>
     </div>
@@ -76,8 +75,7 @@ import { UI_COPY } from '../data/profile';
       class="hidden rounded border border-border bg-surface px-4 py-2.5 font-mono text-xs text-text-secondary"
       role="status"
     >
-      <span data-lang="es">{UI_COPY.es.reposState.mockNotice}</span>
-      <span data-lang="en">{UI_COPY.en.reposState.mockNotice}</span>
+      <span>{copy.reposState.mockNotice}</span>
     </div>
   )}
 
@@ -121,8 +119,7 @@ import { UI_COPY } from '../data/profile';
       type="button"
       class="mt-4 hidden min-h-[36px] cursor-pointer rounded border border-border bg-bg-base px-3.5 py-1.5 font-mono text-xs text-text-primary transition-colors duration-150 hover:border-border-hover"
     >
-      <span data-lang="es">{UI_COPY.es.actions.retry}</span>
-      <span data-lang="en">{UI_COPY.en.actions.retry}</span>
+      <span>{copy.actions.retry}</span>
     </button>
   </div>
 </section>
@@ -143,7 +140,7 @@ import { UI_COPY } from '../data/profile';
   const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-repo-filter]');
 
   let cachedRepos: SanitizedRepo[] | null = null;
-  let activeFilter: VisibilityFilter = 'all';
+  let activeFilter: VisibilityFilter = 'public';
   let lastError = false;
 
   function getCurrentLocale(): Locale {

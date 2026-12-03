@@ -1,13 +1,25 @@
 ---
-import { PROFILE, UI_COPY } from '../data/profile';
+import { PROFILE, UI_COPY, type Locale } from '../data/profile';
 
 // Categorized technical skills rendered as a two-column hairline matrix.
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'es' } = Astro.props;
+const CORE_SKILLS = new Set([
+  'React Native',
+  'TypeScript',
+  'Vue.js',
+  'C++ (Google Oboe)',
+  'Node.js',
+  'Supabase (RLS)',
+]);
 ---
 
 <section id="stack" data-section-id="stack" class="scroll-mt-10 space-y-6">
   <h2 class="text-xl font-semibold tracking-tight text-text-primary">
-    <span data-lang="es">{UI_COPY.es.sections.stackTitle}</span>
-    <span data-lang="en">{UI_COPY.en.sections.stackTitle}</span>
+    {UI_COPY[locale].sections.stackTitle}
   </h2>
 
   <dl class="divide-y divide-border border-y border-border">
@@ -15,16 +27,25 @@ import { PROFILE, UI_COPY } from '../data/profile';
       PROFILE.stack.map((category) => (
         <div class="grid grid-cols-1 gap-3 py-4 sm:grid-cols-[160px_1fr] sm:items-baseline sm:gap-6">
           <dt class="font-mono text-xs font-medium tracking-wider text-text-muted uppercase">
-            <span data-lang="es">{category.label.es}</span>
-            <span data-lang="en">{category.label.en}</span>
+            {category.label[locale]}
           </dt>
           <dd>
             <ul class="flex flex-wrap gap-2">
-              {category.items.map((item) => (
-                <li class="rounded border border-border bg-surface px-2.5 py-1 font-mono text-xs text-text-primary transition-colors duration-150 hover:border-border-hover">
-                  {item}
-                </li>
-              ))}
+              {category.items.map((item) => {
+                const isCore = CORE_SKILLS.has(item);
+                return (
+                  <li
+                    class:list={[
+                      'rounded border px-2.5 py-1 font-mono text-xs transition-colors duration-150',
+                      isCore
+                        ? 'border-accent-border bg-accent-subtle font-medium text-text-primary'
+                        : 'border-border bg-surface text-text-secondary hover:border-border-hover hover:text-text-primary',
+                    ]}
+                  >
+                    {item}
+                  </li>
+                );
+              })}
             </ul>
           </dd>
         </div>

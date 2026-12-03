@@ -109,7 +109,7 @@ const structuredData = {
       applicationCategory: 'UtilitiesApplication',
       operatingSystem: 'Android',
       url: locale === 'en' ? `${FOUR_ALL_URL}/en/` : `${FOUR_ALL_URL}/es/`,
-      softwareVersion: '1.0.3',
+      softwareVersion: '1.0.4',
       creator: { '@id': `${siteOrigin}/#person` },
       offers: {
         '@type': 'Offer',
@@ -183,8 +183,7 @@ const structuredData = {
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded focus:border focus:border-accent focus:bg-bg-base focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-text-primary"
     >
-      <span data-lang="es">{UI_COPY.es.skipToContent}</span>
-      <span data-lang="en">{UI_COPY.en.skipToContent}</span>
+      {UI_COPY[locale].skipToContent}
     </a>
 
     <slot />

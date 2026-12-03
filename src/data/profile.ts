@@ -157,8 +157,8 @@ export const PROFILE = {
         en: 'Creator & Lead Mobile / Systems Architect (15 Android Apps)',
       },
       period: {
-        es: 'v1.0.3 en Producción',
-        en: 'v1.0.3 in Production',
+        es: 'v1.0.4 en Producción',
+        en: 'v1.0.4 in Production',
       },
       status: 'production',
       nonProfit: true,

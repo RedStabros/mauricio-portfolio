@@ -18,8 +18,7 @@
 
   try {
     var isEnglishRoute = /^\/en(\/|$)/.test(window.location.pathname);
-    var savedLocale = localStorage.getItem('portfolio-locale');
-    var locale = isEnglishRoute ? 'en' : savedLocale === 'en' ? 'en' : 'es';
+    var locale = isEnglishRoute ? 'en' : 'es';
     root.dataset.locale = locale;
     root.lang = locale;
 
