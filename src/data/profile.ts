@@ -181,12 +181,12 @@ export const PROFILE = {
       highlights: {
         es: [
           'Ingeniería nativa en C++, Kotlin y OpenGL ES 2.0: motor audiófilo en C++ (Google Oboe) con visualizador 60–120 FPS, EQ paramétrico de 5 bandas y Android Auto; motor gráfico GPU GLSL single-pass (Estudio 4All) con 92 filtros Split-Tone y Modo Belleza bilateral YCbCr en 13 taps; y 15 widgets nativos Android en Kotlin en 10 apps (0 KB de dependencias externas).',
-          'Privacidad y criptografía local auditada: cifrado AES-256-GCM + PBKDF2-HMAC-SHA256 (120.000 iteraciones) respaldado por Android KeyStore, biometría y FLAG_SECURE en apps de salud/bóveda, escáner QR offline ZXing, compresión ZIP AES-256, edición y unión vectorial de PDFs (pdf-lib + PdfRenderer) y limpieza EXIF/GPS.',
+          'Privacidad y criptografía local verificable: cifrado AES-256-GCM + PBKDF2-HMAC-SHA256 (120.000 iteraciones) respaldado por Android KeyStore, biometría y FLAG_SECURE en apps de salud/bóveda, escáner QR offline ZXing, compresión ZIP AES-256, edición y unión vectorial de PDFs (pdf-lib + PdfRenderer) y limpieza EXIF/GPS.',
           'Monorepo Turborepo + pnpm (@apps4all/ui-components, @apps4all/i18n) y pipeline automatizado en PowerShell + Gradle para compilar los 20 APKs ARM ligeros con keystores RSA-4096 independientes, verificación aapt2/apksigner, Obtainium y hashes SHA-256 en versions.json (licencia PolyForm Noncommercial 1.0.0).',
         ],
         en: [
           'Native C++, Kotlin & OpenGL ES 2.0 engineering: audiophile C++ engine (Google Oboe) with 60–120 FPS visualizer, 5-band parametric EQ, and Android Auto; single-pass GLSL GPU photo engine (Photo Studio 4All) with 92 split-tone filters and 13-tap YCbCr bilateral beauty mode; plus 15 native Kotlin Android widgets across 10 apps (0 KB extra dependencies).',
-          'Audited local-first cryptography & privacy: AES-256-GCM + PBKDF2-HMAC-SHA256 (120,000 iterations) backed by Android KeyStore, biometrics, and FLAG_SECURE on health/vault apps, offline ZXing QR decoding, native AES-256 ZIP archiving, vector PDF tooling & merging (pdf-lib + PdfRenderer), and EXIF/GPS scrubbing.',
+          'Verifiable local-first cryptography & privacy: AES-256-GCM + PBKDF2-HMAC-SHA256 (120,000 iterations) backed by Android KeyStore, biometrics, and FLAG_SECURE on health/vault apps, offline ZXing QR decoding, native AES-256 ZIP archiving, vector PDF tooling & merging (pdf-lib + PdfRenderer), and EXIF/GPS scrubbing.',
           'Turborepo + pnpm monorepo (@apps4all/ui-components, @apps4all/i18n) with an automated PowerShell + Gradle release pipeline building 20 ARM-only signed APKs using isolated RSA-4096 keystores, aapt2/apksigner verification, Obtainium support, and SHA-256 manifests in versions.json (PolyForm Noncommercial 1.0.0).',
         ],
       },
