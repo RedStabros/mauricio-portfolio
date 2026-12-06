@@ -319,8 +319,8 @@ export const PROFILE = {
                 slug: 'ciclo-4all',
                 icon: '/icons/4all/ciclo-4all.webp',
                 description: {
-                  es: 'Calendario menstrual 100% privado y discreto: ciclos irregulares, manchado separado, informe ginecológico PDF, AES-256 y widget 2×2.',
-                  en: '100% private, discreet period tracker: irregular-cycle median math, separate spotting, gynecologist PDF report, AES-256 backup, and 2×2 widget.',
+                  es: 'Calendario menstrual 100% privado con simbología lunar, 9 temas inmersivos, gráficas de 6 ciclos, modo embarazo ligero, informe ginecológico PDF, AES-256 y widget 2×2.',
+                  en: '100% private lunar period tracker with 9 immersive color themes, 6-cycle charts, lightweight pregnancy mode, gynecologist PDF report, AES-256 backup, and 2×2 widget.',
                 },
               },
               {
