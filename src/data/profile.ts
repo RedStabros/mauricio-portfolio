@@ -223,8 +223,8 @@ export const PROFILE = {
                 slug: 'pdf-4all',
                 icon: '/icons/4all/pdf-4all.webp',
                 description: {
-                  es: 'Suite de 9 herramientas PDF offline: visor con contraseña, quitar contraseña (si la conoces), escanear, unir, dividir, organizar páginas, optimizar, rotar 90° y marcas de agua.',
-                  en: '9-tool offline PDF suite: password-protected reader, unlock PDF (with known password), camera scan, merge, split, reorder pages, optimize, rotate 90°, and watermarks.',
+                  es: 'Suite de 14 herramientas PDF offline: visor con contraseña, cifrado AES-256 y desbloqueo, firma manuscrita 300 DPI, fotos ↔ PDF, numerar páginas, escanear, unir, dividir, organizar, optimizar, rotar 90° y marcas de agua.',
+                  en: '14-tool offline PDF suite: encrypted reader, AES-256 protect & unlock, 300 DPI hand signature, photos ↔ PDF, page numbers, camera scan, merge, split, reorder, optimize, rotate 90°, and watermarks.',
                 },
               },
               {
