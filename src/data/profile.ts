@@ -153,12 +153,12 @@ export const PROFILE = {
       id: 'apps-4all',
       name: 'Para Todos (4All)',
       role: {
-        es: 'Creador & Arquitecto Mobile / Sistemas (20 Apps Android)',
-        en: 'Creator & Lead Mobile / Systems Architect (20 Android Apps)',
+        es: 'Creador & Arquitecto Mobile / Sistemas (22 Apps Android)',
+        en: 'Creator & Lead Mobile / Systems Architect (22 Android Apps)',
       },
       period: {
-        es: 'En Producción (20 Apps)',
-        en: 'In Production (20 Apps)',
+        es: 'En Producción (22 Apps)',
+        en: 'In Production (22 Apps)',
       },
       status: 'production',
       nonProfit: true,
@@ -169,14 +169,14 @@ export const PROFILE = {
         { es: 'Gratis · PolyForm No Comercial', en: 'Free · PolyForm Noncommercial' },
       ],
       metrics: [
-        { value: '20', label: { es: 'apps Android firmadas', en: 'signed Android apps' } },
+        { value: '22', label: { es: 'apps Android firmadas', en: 'signed Android apps' } },
         { value: '15', label: { es: 'widgets nativos Kotlin', en: 'native Kotlin widgets' } },
         { value: '26', label: { es: 'idiomas', en: 'languages' } },
         { value: '0', label: { es: 'permisos de red', en: 'network permissions' } },
       ],
       summary: {
-        es: 'Ecosistema de 20 aplicaciones Android de utilidad diaria diseñadas con arquitectura Local-First y Privacy-by-Design: sin cuentas, sin anuncios, sin telemetría y con el permiso de internet bloqueado a nivel de manifiesto. Incluye motor audiófilo C++ Oboe, editor fotográfico GPU OpenGL ES 2.0, 15 widgets nativos en Kotlin en 10 apps, cifrado local AES-256-GCM + PBKDF2, localización en 26 idiomas y distribución zero-backend (portal estático en Astro sobre Cloudflare Pages + APKs ARM firmados en GitHub Releases y Obtainium).',
-        en: 'An ecosystem of 20 everyday Android utility apps engineered with a strict Local-First and Privacy-by-Design architecture: zero accounts, zero ads, zero telemetry, and network permissions blocked at the manifest level. Includes a C++ Oboe audio engine, an OpenGL ES 2.0 GPU photo editor, 15 native Kotlin widgets across 10 apps, local AES-256-GCM + PBKDF2 encryption, 26-language localization, and zero-backend delivery (static Astro portal on Cloudflare Pages + signed ARM APKs on GitHub Releases and Obtainium).',
+        es: 'Ecosistema de 22 aplicaciones Android de utilidad diaria diseñadas con arquitectura Local-First y Privacy-by-Design: sin cuentas, sin anuncios, sin telemetría y con el permiso de internet bloqueado a nivel de manifiesto. Incluye motor audiófilo C++ Oboe, editor fotográfico GPU OpenGL ES 2.0, editor/compresor de video por hardware AndroidX Media3, 15 widgets nativos en Kotlin en 10 apps, cifrado local AES-256-GCM + PBKDF2, localización en 26 idiomas y distribución zero-backend.',
+        en: 'An ecosystem of 22 everyday Android utility apps engineered with a strict Local-First and Privacy-by-Design architecture: zero accounts, zero ads, zero telemetry, and network permissions blocked at the manifest level. Includes a C++ Oboe audio engine, an OpenGL ES 2.0 GPU photo editor, an AndroidX Media3 hardware video editor & compressor, 15 native Kotlin widgets across 10 apps, local AES-256-GCM + PBKDF2 encryption, 26-language localization, and zero-backend delivery.',
       },
       highlights: {
         es: [
@@ -192,8 +192,8 @@ export const PROFILE = {
       },
       appCatalog: {
         triggerLabel: {
-          es: 'Explorar las 20 aplicaciones del ecosistema (Productividad · Utilidades · Tiempo y Matemáticas)',
-          en: 'Browse all 20 apps in the ecosystem (Productivity · Utilities · Time & Math)',
+          es: 'Explorar las 22 aplicaciones del ecosistema (Productividad · Utilidades · Tiempo y Matemáticas)',
+          en: 'Browse all 22 apps in the ecosystem (Productivity · Utilities · Time & Math)',
         },
         groups: [
           {
@@ -339,6 +339,24 @@ export const PROFILE = {
                 description: {
                   es: 'Editor de fotos por GPU OpenGL ES 2.0 con 92 filtros Split-Tone, Modo Belleza bilateral (13 taps), stickers/textos girables y exportación 1:1 limpia.',
                   en: 'OpenGL ES 2.0 GPU photo editor with 92 split-tone filters, 13-tap bilateral beauty mode, rotatable SVG stickers/text, and 1:1 watermark-free export.',
+                },
+              },
+              {
+                name: 'Videos Ligeros 4All',
+                slug: 'videos-ligeros-4all',
+                icon: '/icons/4all/videos-ligeros-4all.png',
+                description: {
+                  es: 'Compresor y conversor de video por hardware (Media3) hasta -80% de peso: MP4 H.264, HEVC (-40%), audio M4A, recorte rápido e historial con acciones.',
+                  en: 'Hardware-accelerated (Media3) video compressor & converter up to 80% smaller: MP4 H.264, HEVC (-40%), M4A audio extraction, quick trim, and actionable history.',
+                },
+              },
+              {
+                name: 'Video 4All',
+                slug: 'video-4all',
+                icon: '/icons/4all/video-4all.png',
+                description: {
+                  es: 'Editor de video multipista por GPU Media3 para redes sociales (repo dedicado): 92 filtros, transiciones, curvas de velocidad, PIP, subtítulos SRT, voz en off y compresión HEVC/M4A.',
+                  en: 'Multi-track Media3 GPU social video editor (dedicated repo): 92 filters, transitions, speed ramps, PIP, SRT subtitles, voiceover, and HEVC/M4A export.',
                 },
               },
             ],
