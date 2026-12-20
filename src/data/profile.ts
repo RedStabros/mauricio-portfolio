@@ -310,8 +310,8 @@ export const PROFILE = {
                 slug: 'reproductor-4all',
                 icon: '/icons/4all/reproductor-4all.webp',
                 description: {
-                  es: 'Reproductor audiófilo offline con motor C++ Google Oboe, EQ de 5 bandas, espectro visual, filtro anti-WhatsApp y Android Auto nativo.',
-                  en: 'Offline audiophile player powered by C++ Google Oboe, 5-band EQ, live spectrum, WhatsApp-audio filter, and native Android Auto.',
+                  es: 'Reproductor audiófilo offline con motor C++ Google Oboe, Mixer DJ Crossfade Dual-Deck, EQ de 5 bandas, visualizador Aurora, onda real por canción, subcola prioritaria y Android Auto nativo.',
+                  en: 'Offline audiophile player powered by C++ Google Oboe, Dual-Deck DJ Crossfade Mixer, 5-band EQ, Aurora radial visualizer, real per-track waveform, FIFO priority queue, and native Android Auto.',
                 },
               },
               {
