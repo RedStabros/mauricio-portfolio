@@ -1,0 +1,32 @@
+# Mauricio Saldarriaga Garcia (@RedStabros) — Full-Stack & Mobile Engineer
+
+> Product-minded Full-Stack & Mobile Software Engineer based in Bogotá, Colombia, with nearly 4 years of experience building cross-platform mobile apps, high-performance native Android modules (C++20/JNI, Kotlin), and scalable web platforms (React Native, Expo, Vue.js, React, Astro, TypeScript, Node.js, PostgreSQL/Supabase). Creator of the Para Todos (4All) 22-app offline Android ecosystem.
+
+## Identity & Contact
+- **Full Name:** Mauricio Saldarriaga Garcia
+- **Handle:** @RedStabros
+- **Role:** Full-Stack & Mobile Engineer
+- **Location:** Bogotá, Colombia (open to remote roles)
+- **Languages:** Spanish (Native), English (EF SET C2 Reading & Listening / B1-B2 Speaking), Italian (Basic)
+- **Email:** contact@mauriciosg.com
+- **Website (ES):** https://mauriciosg.com/
+- **Website (EN):** https://mauriciosg.com/en/
+- **GitHub:** https://github.com/RedStabros
+- **LinkedIn:** https://www.linkedin.com/in/maurosaldagarcia
+- **Resume / CV (English PDF):** https://mauriciosg.com/cv-en.pdf
+- **Hoja de Vida / CV (Español PDF):** https://mauriciosg.com/cv-es.pdf
+
+## Core Technical Stack
+- **Mobile & Native Systems:** React Native (0.86 / New Architecture), Expo (SDK 57), NativeWind, TypeScript, Kotlin (`AppWidgetProvider`, `MediaBrowserServiceCompat`, Android Auto, `PdfRenderer`, MediaCodec), C++20 / JNI / Google Oboe DSP, Gradle, RSA-4096 APK/AAB signing
+- **Frontend & Web:** Vue.js, React.js, Astro, Tailwind CSS, react-i18next (26-language localization), Figma
+- **Backend & Data:** Node.js, Express, PostgreSQL, Supabase (Row Level Security / RLS), Prisma ORM, REST / GraphQL, JWT Auth
+- **Infrastructure & Tooling:** Turborepo monorepos, pnpm, Cloudflare Pages, GitHub Actions/Releases, Docker, Git
+
+## Flagship Projects
+- [Para Todos (4All) Ecosystem](https://apps4all.mauriciosg.com/en/): Creator & Lead Mobile/Systems Architect. 22 free, 100% offline Android utility apps with 0 internet permissions, 0 ads, 26 languages, 15 zero-KB native Kotlin widgets, 22 isolated RSA-4096 keys, and an Astro static portal (729 pages). Includes `Reproductor 4All` (C++20 + Google Oboe audio engine, dual-deck DJ crossfade, 5 native visualizers, Android Auto), `PDF 4All` (native `PdfRenderer` editor/signer), `Seguridad 4All` (AES-256-GCM vault), `Video 4All`, and `Videos Ligeros 4All`. [4All LLM Context](https://apps4all.mauriciosg.com/llms.txt).
+- [Ciudad Friki](https://ciudadfriki.app/): Cross-platform mobile & web community platform built with React Native / Expo, TypeScript, and Supabase (PostgreSQL + RLS security).
+- **Enterprise Experience (GSS Group):** Full-Stack & Mobile development across internal and client-facing web/mobile platforms using Vue.js, React, Node.js, PostgreSQL, and Prisma ORM.
+
+## Education
+- **Universidad Nacional Abierta y a Distancia (UNAD Colombia):** Systems Engineering / Software Engineering
+- **Servicio Nacional de Aprendizaje (SENA):** Software Analysis & Development
